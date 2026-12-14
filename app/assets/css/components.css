@@ -1,0 +1,119 @@
+/* app/assets/css/components.css */
+@layer components {
+  /* --- Botões --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-b-4 rounded-xl font-semibold leading-none cursor-pointer select-none whitespace-nowrap
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas
+      transition duration-150 ease-out active:translate-y-0.5 active:border
+      disabled:opacity-55 disabled:cursor-not-allowed disabled:border disabled:active:translate-y-0 disabled:active:border;
+  }
+
+  .btn-sm { @apply h-8 px-3 text-xs; }
+  .btn-md { @apply h-10 px-4 text-sm; }
+  .btn-lg { @apply h-12 px-5 text-base; }
+
+  .btn-confirm {
+    @apply border-confirm-border bg-confirm text-confirm-fg hover:bg-confirm-hover focus-visible:ring-confirm;
+  }
+  .btn-warning {
+    @apply border-warning-border bg-warning text-warning-fg hover:bg-warning-hover focus-visible:ring-warning;
+  }
+  .btn-alert {
+    @apply border-alert-border bg-alert text-alert-fg hover:bg-alert-hover focus-visible:ring-alert;
+  }
+  .btn-neutral {
+    @apply border-neutral-border bg-neutral text-neutral-fg hover:bg-neutral-hover focus-visible:ring-neutral;
+  }
+
+  /* --- Cards --- */
+  .ui-card {
+    @apply overflow-hidden rounded-xl border border-line bg-surface text-content shadow-sm transition-colors;
+  }
+  .ui-card-header {
+    @apply flex items-start justify-between gap-4 border-b border-line px-5 py-4;
+  }
+  .ui-card-footer {
+    @apply border-t border-line bg-surface-muted/60 px-5 py-3;
+  }
+
+  /* --- Listas --- */
+  .ui-list {
+    @apply overflow-hidden rounded-xl bg-surface text-content shadow-sm transition-colors;
+  }
+  .ui-list-item {
+    @apply px-4 py-3 text-sm text-content transition-colors;
+  }
+
+  /* --- Tabelas --- */
+  .ui-table-wrapper {
+    @apply overflow-hidden rounded-xl border border-line bg-surface text-content shadow-sm transition-colors;
+  }
+  .ui-table-th {
+    @apply px-4 py-3 text-xs font-semibold tracking-wide uppercase text-content-muted;
+  }
+  .ui-table-td {
+    @apply px-4 py-3 whitespace-nowrap text-content;
+  }
+
+  /* --- Hierarquia de Títulos --- */
+  .typo-display {
+    @apply text-3xl font-bold tracking-tight text-content sm:text-4xl;
+  }
+  .typo-page-title {
+    @apply text-2xl font-bold tracking-tight text-content;
+  }
+  .typo-section-title {
+    @apply text-lg font-semibold tracking-tight text-content;
+  }
+  .typo-card-title {
+    @apply text-base font-semibold text-content;
+  }
+  .typo-subtitle {
+    @apply text-sm text-content-muted;
+  }
+
+  /* --- Corpo e Leitura --- */
+  .typo-lead {
+    @apply text-base leading-relaxed text-content-muted;
+  }
+  .typo-body {
+    @apply text-sm leading-relaxed text-content;
+  }
+  .typo-body-sm {
+    @apply text-xs leading-relaxed text-content;
+  }
+  .typo-muted {
+    @apply text-sm text-content-muted;
+  }
+  .typo-caption {
+    @apply text-xs text-content-muted;
+  }
+
+  /* --- Interface, Dados e Metadados --- */
+  .typo-label {
+    @apply text-sm font-medium text-content;
+  }
+  .typo-overline {
+    @apply text-xs font-semibold uppercase tracking-wider text-content-muted;
+  }
+  .typo-kpi {
+    @apply text-2xl font-bold tracking-tight tabular-nums text-content sm:text-3xl;
+  }
+  .typo-code {
+    @apply rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-content;
+  }
+  .typo-link {
+    @apply font-medium text-content underline decoration-content-muted/50 underline-offset-4 transition-colors hover:decoration-content;
+  }
+
+  /* --- Estados Semânticos --- */
+  .typo-confirm {
+    @apply text-sm font-medium text-confirm;
+  }
+  .typo-warning {
+    @apply text-sm font-medium text-warning-hover;
+  }
+  .typo-alert {
+    @apply text-sm font-medium text-alert;
+  }
+}

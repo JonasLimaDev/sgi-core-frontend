@@ -1,0 +1,41 @@
+/* app/assets/css/main.css */
+@import "tailwindcss";
+@import "./theme.css";
+@import "./components.css";
+
+@source "../";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Superfícies e tipografia */
+  --color-canvas: rgb(var(--rgb-canvas));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-surface-muted: rgb(var(--rgb-surface-muted));
+  --color-line: rgb(var(--rgb-line));
+  --color-content: rgb(var(--rgb-content));
+  --color-content-muted: rgb(var(--rgb-content-muted));
+
+  /* Variantes semânticas */
+  --color-confirm: rgb(var(--rgb-confirm));
+  --color-confirm-hover: rgb(var(--rgb-confirm-hover));
+  --color-confirm-border: rgb(var(--rgb-confirm-border));
+  --color-confirm-fg: rgb(var(--rgb-confirm-fg));
+
+  --color-warning: rgb(var(--rgb-warning));
+  --color-warning-hover: rgb(var(--rgb-warning-hover));
+  --color-warning-border: rgb(var(--rgb-warning-border));
+  --color-warning-fg: rgb(var(--rgb-warning-fg));
+
+  --color-alert: rgb(var(--rgb-alert));
+  --color-alert-hover: rgb(var(--rgb-alert-hover));
+  --color-alert-border: rgb(var(--rgb-alert-border));
+  --color-alert-fg: rgb(var(--rgb-alert-fg));
+
+  --color-neutral: rgb(var(--rgb-neutral));
+  --color-neutral-hover: rgb(var(--rgb-neutral-hover));
+  --color-neutral-border: rgb(var(--rgb-neutral-border));
+  --color-neutral-fg: rgb(var(--rgb-neutral-fg));
+}

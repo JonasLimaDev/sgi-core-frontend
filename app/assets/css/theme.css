@@ -1,0 +1,428 @@
+/* app/assets/css/theme.css */
+
+/* =========================================================
+   0. PADRÃO (Original)
+   ========================================================= */
+:root {
+  --rgb-canvas: 248 250 252;        /* slate-50 */
+  --rgb-surface: 255 255 255;       /* white */
+  --rgb-surface-muted: 241 245 249; /* slate-100 */
+  --rgb-line: 226 232 240;          /* slate-200 */
+  --rgb-content: 15 23 42;          /* slate-900 */
+  --rgb-content-muted: 100 116 139; /* slate-500 */
+
+  --rgb-confirm: 16 185 129;        /* emerald-500 */
+  --rgb-confirm-hover: 5 150 105;   /* emerald-600 */
+  --rgb-confirm-fg: 24 24 27;       /* zinc-900 */
+  --rgb-confirm-border: 4 120 87;   /* emerald-700 */
+
+  --rgb-warning: 251 191 36;        /* amber-400 */
+  --rgb-warning-hover: 245 158 11;  /* amber-500 */
+  --rgb-warning-fg: 24 24 27;       /* zinc-900 */
+  --rgb-warning-border: 180 83 9;   /* amber-700 */
+
+  --rgb-alert: 239 68 68;           /* red-500 */
+  --rgb-alert-hover: 220 38 38;     /* red-600 */
+  --rgb-alert-fg: 24 24 27;         /* zinc-900 */
+  --rgb-alert-border: 127 29 29;    /* red-900 */
+
+  --rgb-neutral: 212 212 212;       /* neutral-300 */
+  --rgb-neutral-hover: 163 163 163; /* neutral-400 */
+  --rgb-neutral-fg: 24 24 27;       /* zinc-900 */
+  --rgb-neutral-border: 115 115 115;/* neutral-500 */
+}
+
+:root.dark {
+  --rgb-canvas: 2 6 23;             /* slate-950 */
+  --rgb-surface: 15 23 42;          /* slate-900 */
+  --rgb-surface-muted: 30 41 59;    /* slate-800 */
+  --rgb-line: 30 41 59;             /* slate-800 */
+  --rgb-content: 241 245 249;       /* slate-100 */
+  --rgb-content-muted: 148 163 184; /* slate-400 */
+
+  --rgb-confirm: 4 120 87;          /* emerald-700 */
+  --rgb-confirm-hover: 6 95 70;     /* emerald-800 */
+  --rgb-confirm-fg: 228 228 231;    /* zinc-200 */
+  --rgb-confirm-border: 6 78 59;    /* emerald-900 */
+
+  --rgb-warning: 217 119 6;         /* amber-600 */
+  --rgb-warning-hover: 180 83 9;    /* amber-700 */
+  --rgb-warning-fg: 228 228 231;    /* zinc-200 */
+  --rgb-warning-border: 146 64 14;  /* amber-800 */
+
+  --rgb-alert: 220 38 38;           /* red-600 */
+  --rgb-alert-hover: 185 28 28;     /* red-700 */
+  --rgb-alert-fg: 228 228 231;      /* zinc-200 */
+  --rgb-alert-border: 127 29 29;    /* red-900 */
+
+  --rgb-neutral: 100 116 139;       /* slate-500 */
+  --rgb-neutral-hover: 71 85 105;   /* slate-600 */
+  --rgb-neutral-fg: 228 228 231;    /* zinc-200 */
+  --rgb-neutral-border: 51 65 85;   /* slate-700 */
+}
+
+/* =========================================================
+   1. CORPORATIVO OCEANO
+   ========================================================= */
+:root[data-theme="ocean"] {
+  --rgb-canvas: 240 245 250;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-muted: 232 240 248;
+  --rgb-line: 203 213 225;
+  --rgb-content: 15 23 42;
+  --rgb-content-muted: 71 85 105;
+
+  --rgb-confirm: 13 148 136;
+  --rgb-confirm-hover: 15 118 110;
+  --rgb-confirm-fg: 255 255 255;
+  --rgb-confirm-border: 19 78 74;
+
+  --rgb-warning: 245 158 11;
+  --rgb-warning-hover: 217 119 6;
+  --rgb-warning-fg: 24 24 27;
+  --rgb-warning-border: 146 64 14;
+
+  --rgb-alert: 225 29 72;
+  --rgb-alert-hover: 190 18 60;
+  --rgb-alert-fg: 255 255 255;
+  --rgb-alert-border: 136 19 55;
+
+  --rgb-neutral: 37 99 235;
+  --rgb-neutral-hover: 29 78 216;
+  --rgb-neutral-fg: 255 255 255;
+  --rgb-neutral-border: 30 58 138;
+}
+
+:root.dark[data-theme="ocean"] {
+  --rgb-canvas: 7 14 28;
+  --rgb-surface: 15 26 46;
+  --rgb-surface-muted: 25 40 66;
+  --rgb-line: 38 56 86;
+  --rgb-content: 241 245 249;
+  --rgb-content-muted: 148 163 184;
+
+  --rgb-confirm: 13 148 136;
+  --rgb-confirm-hover: 15 118 110;
+  --rgb-confirm-fg: 240 253 250;
+  --rgb-confirm-border: 19 78 74;
+
+  --rgb-warning: 217 119 6;
+  --rgb-warning-hover: 180 83 9;
+  --rgb-warning-fg: 255 251 235;
+  --rgb-warning-border: 120 53 15;
+
+  --rgb-alert: 225 29 72;
+  --rgb-alert-hover: 190 18 60;
+  --rgb-alert-fg: 255 241 242;
+  --rgb-alert-border: 136 19 55;
+
+  --rgb-neutral: 37 99 235;
+  --rgb-neutral-hover: 29 78 216;
+  --rgb-neutral-fg: 239 246 255;
+  --rgb-neutral-border: 30 58 138;
+}
+
+/* =========================================================
+   2. EDITORIAL TERRACOTA
+   ========================================================= */
+:root[data-theme="terracotta"] {
+  --rgb-canvas: 245 242 238;
+  --rgb-surface: 253 252 250;
+  --rgb-surface-muted: 236 231 224;
+  --rgb-line: 214 211 209;
+  --rgb-content: 28 25 23;
+  --rgb-content-muted: 87 83 78;
+
+  --rgb-confirm: 21 128 61;
+  --rgb-confirm-hover: 22 101 52;
+  --rgb-confirm-fg: 250 250 249;
+  --rgb-confirm-border: 5 46 22;
+
+  --rgb-warning: 234 88 12;
+  --rgb-warning-hover: 194 65 12;
+  --rgb-warning-fg: 255 247 237;
+  --rgb-warning-border: 124 45 18;
+
+  --rgb-alert: 185 28 28;
+  --rgb-alert-hover: 153 27 27;
+  --rgb-alert-fg: 254 242 242;
+  --rgb-alert-border: 69 10 10;
+
+  --rgb-neutral: 231 229 228;
+  --rgb-neutral-hover: 214 211 209;
+  --rgb-neutral-fg: 28 25 23;
+  --rgb-neutral-border: 120 113 108;
+}
+
+:root.dark[data-theme="terracotta"] {
+  --rgb-canvas: 18 16 14;
+  --rgb-surface: 28 25 23;
+  --rgb-surface-muted: 41 37 36;
+  --rgb-line: 58 53 49;
+  --rgb-content: 245 245 244;
+  --rgb-content-muted: 168 162 158;
+
+  --rgb-confirm: 21 128 61;
+  --rgb-confirm-hover: 22 101 52;
+  --rgb-confirm-fg: 220 252 231;
+  --rgb-confirm-border: 5 46 22;
+
+  --rgb-warning: 234 88 12;
+  --rgb-warning-hover: 194 65 12;
+  --rgb-warning-fg: 255 237 213;
+  --rgb-warning-border: 124 45 18;
+
+  --rgb-alert: 185 28 28;
+  --rgb-alert-hover: 153 27 27;
+  --rgb-alert-fg: 254 226 226;
+  --rgb-alert-border: 69 10 10;
+
+  --rgb-neutral: 87 83 78;
+  --rgb-neutral-hover: 68 64 60;
+  --rgb-neutral-fg: 245 245 244;
+  --rgb-neutral-border: 41 37 36;
+}
+
+/* =========================================================
+   3. TECH GRAFITE
+   ========================================================= */
+:root[data-theme="graphite"] {
+  --rgb-canvas: 250 250 250;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-muted: 244 244 245;
+  --rgb-line: 228 228 231;
+  --rgb-content: 9 9 11;
+  --rgb-content-muted: 113 113 122;
+
+  --rgb-confirm: 5 150 105;
+  --rgb-confirm-hover: 4 120 87;
+  --rgb-confirm-fg: 255 255 255;
+  --rgb-confirm-border: 6 78 59;
+
+  --rgb-warning: 250 204 21;
+  --rgb-warning-hover: 234 179 8;
+  --rgb-warning-fg: 9 9 11;
+  --rgb-warning-border: 161 98 7;
+
+  --rgb-alert: 220 38 38;
+  --rgb-alert-hover: 185 28 28;
+  --rgb-alert-fg: 255 255 255;
+  --rgb-alert-border: 127 29 29;
+
+  --rgb-neutral: 124 58 237;
+  --rgb-neutral-hover: 109 40 217;
+  --rgb-neutral-fg: 255 255 255;
+  --rgb-neutral-border: 76 29 149;
+}
+
+:root.dark[data-theme="graphite"] {
+  --rgb-canvas: 9 9 11;
+  --rgb-surface: 20 20 23;
+  --rgb-surface-muted: 39 39 42;
+  --rgb-line: 50 50 56;
+  --rgb-content: 250 250 250;
+  --rgb-content-muted: 161 161 170;
+
+  --rgb-confirm: 5 150 105;
+  --rgb-confirm-hover: 4 120 87;
+  --rgb-confirm-fg: 236 253 245;
+  --rgb-confirm-border: 6 78 59;
+
+  --rgb-warning: 202 138 4;
+  --rgb-warning-hover: 161 98 7;
+  --rgb-warning-fg: 254 252 232;
+  --rgb-warning-border: 113 63 18;
+
+  --rgb-alert: 220 38 38;
+  --rgb-alert-hover: 185 28 28;
+  --rgb-alert-fg: 254 242 242;
+  --rgb-alert-border: 127 29 29;
+
+  --rgb-neutral: 124 58 237;
+  --rgb-neutral-hover: 109 40 217;
+  --rgb-neutral-fg: 245 243 255;
+  --rgb-neutral-border: 76 29 149;
+}
+
+/* =========================================================
+   4. BOTÂNICO NÓRDICO
+   ========================================================= */
+:root[data-theme="nordic"] {
+  --rgb-canvas: 236 242 238;
+  --rgb-surface: 250 252 250;
+  --rgb-surface-muted: 224 234 228;
+  --rgb-line: 196 212 203;
+  --rgb-content: 19 36 29;
+  --rgb-content-muted: 82 107 96;
+
+  --rgb-confirm: 167 243 208;
+  --rgb-confirm-hover: 110 231 183;
+  --rgb-confirm-fg: 6 78 59;
+  --rgb-confirm-border: 16 185 129;
+
+  --rgb-warning: 253 230 138;
+  --rgb-warning-hover: 252 211 77;
+  --rgb-warning-fg: 120 53 15;
+  --rgb-warning-border: 245 158 11;
+
+  --rgb-alert: 254 205 211;
+  --rgb-alert-hover: 253 164 175;
+  --rgb-alert-fg: 136 19 55;
+  --rgb-alert-border: 244 63 94;
+
+  --rgb-neutral: 206 221 213;
+  --rgb-neutral-hover: 182 204 192;
+  --rgb-neutral-fg: 19 36 29;
+  --rgb-neutral-border: 114 145 130;
+}
+
+:root.dark[data-theme="nordic"] {
+  --rgb-canvas: 10 20 16;
+  --rgb-surface: 17 31 26;
+  --rgb-surface-muted: 26 46 39;
+  --rgb-line: 40 66 56;
+  --rgb-content: 236 245 240;
+  --rgb-content-muted: 148 176 163;
+
+  --rgb-confirm: 4 120 87;
+  --rgb-confirm-hover: 6 95 70;
+  --rgb-confirm-fg: 209 250 229;
+  --rgb-confirm-border: 2 44 34;
+
+  --rgb-warning: 217 119 6;
+  --rgb-warning-hover: 180 83 9;
+  --rgb-warning-fg: 254 243 199;
+  --rgb-warning-border: 120 53 15;
+
+  --rgb-alert: 190 18 60;
+  --rgb-alert-hover: 159 18 57;
+  --rgb-alert-fg: 255 228 230;
+  --rgb-alert-border: 76 5 25;
+
+  --rgb-neutral: 62 96 82;
+  --rgb-neutral-hover: 48 76 65;
+  --rgb-neutral-fg: 236 245 240;
+  --rgb-neutral-border: 26 46 39;
+}
+
+/* =========================================================
+   5. NEO-BRUTALISMO POP
+   ========================================================= */
+:root[data-theme="pop"] {
+  --rgb-canvas: 254 249 239;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-muted: 245 235 215;
+  --rgb-line: 24 24 27;
+  --rgb-content: 9 9 11;
+  --rgb-content-muted: 82 82 91;
+
+  --rgb-confirm: 163 230 53;
+  --rgb-confirm-hover: 132 204 22;
+  --rgb-confirm-fg: 9 9 11;
+  --rgb-confirm-border: 77 124 15;
+
+  --rgb-warning: 253 224 71;
+  --rgb-warning-hover: 250 204 21;
+  --rgb-warning-fg: 9 9 11;
+  --rgb-warning-border: 202 138 4;
+
+  --rgb-alert: 251 113 133;
+  --rgb-alert-hover: 244 63 94;
+  --rgb-alert-fg: 9 9 11;
+  --rgb-alert-border: 190 18 60;
+
+  --rgb-neutral: 125 211 252;
+  --rgb-neutral-hover: 56 189 248;
+  --rgb-neutral-fg: 9 9 11;
+  --rgb-neutral-border: 3 105 161;
+}
+
+:root.dark[data-theme="pop"] {
+  --rgb-canvas: 15 15 18;
+  --rgb-surface: 26 26 31;
+  --rgb-surface-muted: 40 40 48;
+  --rgb-line: 113 113 122;
+  --rgb-content: 250 250 245;
+  --rgb-content-muted: 161 161 170;
+
+  --rgb-confirm: 101 163 13;
+  --rgb-confirm-hover: 77 124 15;
+  --rgb-confirm-fg: 247 254 231;
+  --rgb-confirm-border: 54 83 20;
+
+  --rgb-warning: 202 138 4;
+  --rgb-warning-hover: 161 98 7;
+  --rgb-warning-fg: 254 252 232;
+  --rgb-warning-border: 113 63 18;
+
+  --rgb-alert: 225 29 72;
+  --rgb-alert-hover: 190 18 60;
+  --rgb-alert-fg: 255 241 242;
+  --rgb-alert-border: 136 19 55;
+
+  --rgb-neutral: 2 132 199;
+  --rgb-neutral-hover: 3 105 161;
+  --rgb-neutral-fg: 240 249 255;
+  --rgb-neutral-border: 12 74 110;
+}
+
+/* =========================================================
+   6. VELUDO AMETISTA
+   ========================================================= */
+:root[data-theme="amethyst"] {
+  --rgb-canvas: 245 243 255;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-muted: 237 233 254;
+  --rgb-line: 216 208 245;
+  --rgb-content: 35 20 58;
+  --rgb-content-muted: 107 91 138;
+
+  --rgb-confirm: 15 118 110;
+  --rgb-confirm-hover: 17 94 89;
+  --rgb-confirm-fg: 240 253 250;
+  --rgb-confirm-border: 4 47 46;
+
+  --rgb-warning: 180 83 9;
+  --rgb-warning-hover: 146 64 14;
+  --rgb-warning-fg: 255 251 235;
+  --rgb-warning-border: 69 26 3;
+
+  --rgb-alert: 190 24 93;
+  --rgb-alert-hover: 157 23 77;
+  --rgb-alert-fg: 253 242 248;
+  --rgb-alert-border: 80 7 36;
+
+  --rgb-neutral: 91 33 182;
+  --rgb-neutral-hover: 76 29 149;
+  --rgb-neutral-fg: 245 243 255;
+  --rgb-neutral-border: 46 16 101;
+}
+
+:root.dark[data-theme="amethyst"] {
+  --rgb-canvas: 15 11 26;
+  --rgb-surface: 26 20 43;
+  --rgb-surface-muted: 39 30 64;
+  --rgb-line: 62 49 99;
+  --rgb-content: 245 243 255;
+  --rgb-content-muted: 176 164 209;
+
+  --rgb-confirm: 13 148 136;
+  --rgb-confirm-hover: 15 118 110;
+  --rgb-confirm-fg: 240 253 250;
+  --rgb-confirm-border: 19 78 74;
+
+  --rgb-warning: 217 119 6;
+  --rgb-warning-hover: 180 83 9;
+  --rgb-warning-fg: 255 251 235;
+  --rgb-warning-border: 120 53 15;
+
+  --rgb-alert: 219 39 119;
+  --rgb-alert-hover: 190 24 93;
+  --rgb-alert-fg: 253 242 248;
+  --rgb-alert-border: 131 24 67;
+
+  --rgb-neutral: 124 58 237;
+  --rgb-neutral-hover: 109 40 217;
+  --rgb-neutral-fg: 245 243 255;
+  --rgb-neutral-border: 76 29 149;
+}
