@@ -1,13 +1,12 @@
 {
   "name": "@JonasLimaDev/sgi-core-frontend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "private": false,
   "main": "./nuxt.config.ts",
   "repository": {
     "type": "git",
     "url": "https://github.com/JonasLimaDev/sgi-core-frontend.git"
-
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
