@@ -4,7 +4,7 @@ export type ToastPosition = 'top-right' | 'bottom-right' | 'top-center' | 'botto
 </script>
 
 <script setup lang="ts">
-import type { ToastVariant } from '~/composables/useToast'
+import type { ToastVariant } from '../composables/useToast'
 
 interface Props {
   position?: ToastPosition
