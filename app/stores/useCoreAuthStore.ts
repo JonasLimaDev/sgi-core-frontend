@@ -1,54 +1,127 @@
-// app/stores/useCoreAuthStore.ts
+// sgi-core-frontend/app/stores/useCoreAuthStore.ts
 import { defineStore } from 'pinia'
 
+export const AUTH_TOKEN_COOKIE = 'sgi-auth-token'
+
 export const useCoreAuthStore = defineStore('core-auth', () => {
-  const user = ref<AuthUser | null>(null)
+  const requestUrl = useRequestURL()
+
+  const token = useCookie<string | null>(AUTH_TOKEN_COOKIE, {
+    default: () => null,
+    sameSite: 'lax',
+    path: '/',
+    secure: requestUrl.protocol === 'https:',
+    maxAge: 60 * 60 * 24, // ajuste para o tempo de expiração do JWT da API SSO
+  })
+
+  const user = ref<UserSchema | null>(null)
   const isInitialized = ref(false)
 
-  const isAuthenticated = computed(() => Boolean(user.value))
+  const isAuthenticated = computed(() => Boolean(token.value && user.value))
+
+  const displayName = computed(() => {
+    if (!user.value) return ''
+    const fullName = [user.value.first_name, user.value.last_name].filter(Boolean).join(' ').trim()
+    return fullName || user.value.email
+  })
+
+  function clearSession() {
+    token.value = null
+    user.value = null
+    isInitialized.value = true
+  }
+
+  async function login(credentials: LoginSchema): Promise<UserLoggedSchema> {
+    const config = useRuntimeConfig()
+    const response = await $fetch<UserLoggedSchema>('/api/auth/login', {
+      baseURL: config.public.ssoApiBase,
+      method: 'POST',
+      body: credentials,
+      retry: 0,
+    })
+
+    token.value = response.token
+    user.value = response.user
+    isInitialized.value = true
+    return response
+  }
+
+  async function register(payload: RegisterSchema): Promise<CreatedUserSchema> {
+    const config = useRuntimeConfig()
+    return await $fetch<CreatedUserSchema>('/api/auth/register', {
+      baseURL: config.public.ssoApiBase,
+      method: 'POST',
+      body: {
+        email: payload.email,
+        password: payload.password,
+        first_name: payload.first_name || undefined,
+        last_name: payload.last_name || undefined,
+      },
+      retry: 0,
+    })
+  }
 
   async function fetchUser() {
     const config = useRuntimeConfig()
-    const headers = import.meta.server ? useRequestHeaders(['cookie']) : undefined
 
-    // No SSR (e no WARMUP), sem cookie não há sessão para validar no backend
-    if (import.meta.server && !headers?.cookie) {
+    if (!token.value) {
       user.value = null
       isInitialized.value = true
       return
     }
 
     try {
-      user.value = await $fetch<AuthUser>('/me', {
-        baseURL: config.public.apiBase,
-        credentials: 'include',
-        headers,
+      user.value = await $fetch<UserSchema>('/api/auth/me', {
+        baseURL: config.public.ssoApiBase,
+        headers: {
+          Authorization: `Bearer ${token.value}`,
+        },
         retry: 0,
-        timeout: 2000,
+        timeout: 3000,
       })
     } catch {
+      // Token expirado ou inválido — limpa sessão para evitar loop de 401
+      token.value = null
       user.value = null
     } finally {
       isInitialized.value = true
     }
   }
 
-  async function logout() {
+  async function logout(redirect = true) {
     const config = useRuntimeConfig()
-    await $fetch('/logout', {
-      baseURL: config.public.apiBase,
-      method: 'POST',
-      credentials: 'include',
-      retry: 0,
-    }).catch(() => {})
-
-    user.value = null
-    await navigateTo(config.public.loginPath)
+    clearSession()
+    if (redirect) {
+      await navigateTo(config.public.loginPath)
+    }
   }
 
-  function hasRole(role: string) {
-    return user.value?.roles.includes(role) ?? false
+  function hasGroup(groupName: string) {
+    return user.value?.groups.some(group => group.name === groupName) ?? false
   }
 
-  return { user, isInitialized, isAuthenticated, fetchUser, logout, hasRole }
+  function hasPermission(permission: string) {
+    if (!user.value) return false
+    return user.value.permissions.some((item) => {
+      if (typeof item === 'string') return item === permission
+      if (!item || typeof item !== 'object') return false
+      const fullCode = item.app_label && item.codename ? `${item.app_label}.${item.codename}` : ''
+      return item.codename === permission || fullCode === permission
+    })
+  }
+
+  return {
+    token,
+    user,
+    isInitialized,
+    isAuthenticated,
+    displayName,
+    clearSession,
+    login,
+    register,
+    fetchUser,
+    logout,
+    hasGroup,
+    hasPermission,
+  }
 })

@@ -36,10 +36,12 @@ export default defineNuxtConfig({
     ],
   },
 
-  runtimeConfig: {
+runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || '/api',
-      loginPath: '/login',
+      ssoApiBase: process.env.NUXT_PUBLIC_SSO_API_BASE || 'http://localhost:8000',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || '',
+      loginPath: process.env.NUXT_PUBLIC_LOGIN_PATH || '/login',
+      registerPath: process.env.NUXT_PUBLIC_REGISTER_PATH || '/register',
     },
   },
   compatibilityDate: '2025-07-15',

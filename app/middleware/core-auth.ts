@@ -3,7 +3,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const authStore = useCoreAuthStore()
   const config = useRuntimeConfig()
 
-  if (!authStore.isInitialized) {
+  if (!authStore.isInitialized || (authStore.token && !authStore.user)) {
     await authStore.fetchUser()
   }
 
@@ -14,8 +14,13 @@ export default defineNuxtRouteMiddleware(async (to) => {
     })
   }
 
-  const requiredRole = to.meta.requiredRole as string | undefined
-  if (requiredRole && !authStore.hasRole(requiredRole)) {
+  const requiredGroup = (to.meta.requiredGroup ?? to.meta.requiredRole) as string | undefined
+  if (requiredGroup && !authStore.hasGroup(requiredGroup)) {
     return abortNavigation(createError({ statusCode: 403, statusMessage: 'Acesso negado' }))
+  }
+
+  const requiredPermission = to.meta.requiredPermission as string | undefined
+  if (requiredPermission && !authStore.hasPermission(requiredPermission)) {
+    return abortNavigation(createError({ statusCode: 403, statusMessage: 'Permissão insuficiente' }))
   }
 })
