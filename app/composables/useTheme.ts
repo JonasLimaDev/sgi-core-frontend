@@ -28,20 +28,22 @@ export const THEME_PALETTES: PaletteOption[] = [
 export function useTheme() {
   const theme = useCookie<ThemeMode>('app-theme', {
     default: () => 'light',
+    path: '/',
     sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 365,
   })
 
   const palette = useCookie<ThemePalette>('app-palette', {
     default: () => 'default',
+    path: '/',
     sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 365,
   })
 
   const isDark = computed(() => theme.value === 'dark')
 
-  const currentPalette = computed(() =>
-    THEME_PALETTES.find(item => item.id === palette.value) ?? THEME_PALETTES[0],
+  const currentPalette = computed<PaletteOption>(() =>
+    THEME_PALETTES.find(item => item.id === palette.value) ?? THEME_PALETTES[0]!,
   )
 
   function setTheme(mode: ThemeMode) {

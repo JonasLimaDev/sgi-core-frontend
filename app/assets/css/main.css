@@ -39,3 +39,10 @@
   --color-neutral-border: rgb(var(--rgb-neutral-border));
   --color-neutral-fg: rgb(var(--rgb-neutral-fg));
 }
+
+@layer base {
+  html,
+  body {
+    @apply min-h-dvh bg-canvas text-content font-sans antialiased transition-colors;
+  }
+}

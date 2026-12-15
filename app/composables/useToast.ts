@@ -1,22 +1,5 @@
-// composables/useToast.ts
-import { useState } from '#imports'
-
-export type ToastVariant = 'confirm' | 'warning' | 'alert' | 'neutral'
-
-export interface ToastItem {
-  id: string
-  title: string
-  message?: string
-  variant: ToastVariant
-  duration: number
-}
-
-export interface ToastOptions {
-  title: string
-  message?: string
-  variant?: ToastVariant
-  duration?: number
-}
+// app/composables/useToast.ts
+export type { ToastItem, ToastOptions, ToastVariant } from '../../shared/types/toast'
 
 const MAX_TOASTS = 5
 const activeTimers = new Map<string, ReturnType<typeof setTimeout>>()
@@ -48,7 +31,7 @@ export function useToast() {
       title: options.title,
       message: options.message,
       variant: options.variant ?? 'neutral',
-      duration
+      duration,
     }
 
     if (toasts.value.length >= MAX_TOASTS) {
@@ -78,6 +61,6 @@ export function useToast() {
     alert: (title: string, message?: string, duration?: number) =>
       add({ title, message, variant: 'alert', duration }),
     neutral: (title: string, message?: string, duration?: number) =>
-      add({ title, message, variant: 'neutral', duration })
+      add({ title, message, variant: 'neutral', duration }),
   }
 }
