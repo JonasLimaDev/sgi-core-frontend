@@ -1,11 +1,9 @@
-<!-- components/BaseModal.vue -->
+<!-- app/components/Modal.vue -->
 <script lang="ts">
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, useId, useSlots, watch } from '#imports'
-
 interface Props {
   modelValue: boolean
   title?: string
@@ -22,7 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'md',
   closeOnBackdrop: true,
   closeOnEsc: true,
-  persistent: false
+  persistent: false,
 })
 
 const emit = defineEmits<{
@@ -33,13 +31,15 @@ const emit = defineEmits<{
 const slots = useSlots()
 const titleId = useId()
 
-const hasHeader = computed(() => Boolean(props.title || props.subtitle || slots.header || !props.persistent))
+const hasHeader = computed(() =>
+  Boolean(props.title || props.subtitle || slots.header || !props.persistent),
+)
 
 const sizeClasses: Record<ModalSize, string> = {
-  sm: 'max-w-sm',
-  md: 'max-w-lg',
-  lg: 'max-w-2xl',
-  xl: 'max-w-4xl'
+  sm: 'sm:max-w-sm',
+  md: 'sm:max-w-lg',
+  lg: 'sm:max-w-2xl',
+  xl: 'sm:max-w-4xl',
 }
 
 function closeModal() {
@@ -64,7 +64,7 @@ watch(
     if (import.meta.client) {
       document.body.style.overflow = isOpen ? 'hidden' : ''
     }
-  }
+  },
 )
 
 onMounted(() => {
@@ -92,7 +92,7 @@ onUnmounted(() => {
       >
         <div
           v-if="modelValue"
-          class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          class="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="title ? titleId : undefined"
@@ -100,17 +100,17 @@ onUnmounted(() => {
         >
           <div
             :class="[
-              'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl border border-line bg-surface text-content shadow-xl',
-              sizeClasses[size]
+              'flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface text-content shadow-xl sm:max-h-[90dvh] sm:rounded-xl',
+              sizeClasses[size],
             ]"
           >
             <!-- Cabeçalho -->
             <header
               v-if="hasHeader"
-              class="flex items-start justify-between gap-4 border-b border-line px-5 py-4"
+              class="flex items-start justify-between gap-3 border-b border-line px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4"
             >
               <slot name="header">
-                <div>
+                <div class="min-w-0 flex-1">
                   <h3
                     v-if="title"
                     :id="titleId"
@@ -128,7 +128,7 @@ onUnmounted(() => {
                 v-if="!persistent"
                 type="button"
                 aria-label="Fechar modal"
-                class="rounded-md p-1 text-content-muted transition-colors hover:bg-surface-muted hover:text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral"
+                class="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-content-muted transition-colors hover:bg-surface-muted hover:text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral"
                 @click="closeModal"
               >
                 <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -140,14 +140,14 @@ onUnmounted(() => {
             </header>
 
             <!-- Corpo -->
-            <div class="typo-body overflow-y-auto p-5">
+            <div class="typo-body overscroll-contain overflow-y-auto p-4 sm:p-5">
               <slot />
             </div>
 
             <!-- Rodapé -->
             <footer
               v-if="$slots.footer"
-              class="flex flex-wrap justify-end gap-2 border-t border-line bg-surface-muted/60 px-5 py-3"
+              class="flex flex-col-reverse gap-2 border-t border-line bg-surface-muted/60 px-4 py-3 sm:flex-row sm:flex-wrap sm:justify-end sm:px-5"
             >
               <slot name="footer" />
             </footer>

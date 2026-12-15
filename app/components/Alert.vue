@@ -1,11 +1,9 @@
-<!-- components/BaseAlert.vue -->
+<!-- app/components/Alert.vue -->
 <script lang="ts">
 export type AlertVariant = 'confirm' | 'warning' | 'alert' | 'neutral'
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from '#imports'
-
 interface Props {
   variant?: AlertVariant
   title?: string
@@ -19,7 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: undefined,
   message: undefined,
   dismissible: false,
-  hideIcon: false
+  hideIcon: false,
 })
 
 const emit = defineEmits<{
@@ -41,31 +39,31 @@ const variantStyles: Record<
     container: 'border-confirm/30 bg-confirm/10',
     icon: 'text-confirm',
     titleTypo: 'typo-confirm font-semibold',
-    iconPath: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+    iconPath: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   warning: {
     container: 'border-warning/40 bg-warning/15',
     icon: 'text-warning-hover',
     titleTypo: 'typo-warning font-semibold',
-    iconPath: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z'
+    iconPath: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z',
   },
   alert: {
     container: 'border-alert/30 bg-alert/10',
     icon: 'text-alert',
     titleTypo: 'typo-alert font-semibold',
-    iconPath: 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+    iconPath: 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   neutral: {
     container: 'border-line bg-surface-muted/70',
     icon: 'text-content-muted',
     titleTypo: 'typo-label font-semibold',
-    iconPath: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-  }
+    iconPath: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
 }
 
 const currentStyle = computed(() => variantStyles[props.variant])
 const ariaRole = computed(() =>
-  props.variant === 'alert' || props.variant === 'warning' ? 'alert' : 'status'
+  props.variant === 'alert' || props.variant === 'warning' ? 'alert' : 'status',
 )
 
 function handleDismiss() {
@@ -84,8 +82,8 @@ function handleDismiss() {
       v-if="isVisible"
       :role="ariaRole"
       :class="[
-        'flex items-start gap-3 rounded-xl border p-4 transition-colors',
-        currentStyle.container
+        'flex items-start gap-2.5 rounded-xl border p-3 transition-colors sm:gap-3 sm:p-4',
+        currentStyle.container,
       ]"
     >
       <!-- Ícone -->
@@ -115,7 +113,7 @@ function handleDismiss() {
           {{ title }}
         </p>
 
-        <div v-if="message || $slots.default" class="typo-body">
+        <div v-if="message || $slots.default" class="typo-body break-words">
           <slot>
             {{ message }}
           </slot>
@@ -126,12 +124,12 @@ function handleDismiss() {
         </div>
       </div>
 
-      <!-- Botão fechar -->
+      <!-- Botão fechar (área de toque mínima 32x32px) -->
       <button
         v-if="dismissible"
         type="button"
         aria-label="Fechar alerta"
-        class="-mr-1 -mt-1 shrink-0 rounded-md p-1 text-content-muted transition-colors hover:bg-surface/60 hover:text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral"
+        class="-mr-1.5 -mt-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-content-muted transition-colors hover:bg-surface/60 hover:text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral"
         @click="handleDismiss"
       >
         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

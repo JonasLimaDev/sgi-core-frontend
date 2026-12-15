@@ -1,6 +1,6 @@
-<!-- components/BaseSelect.vue -->
+<!-- app/components/Select.vue -->
 <script lang="ts">
-import type { FieldSize } from './BaseInput.vue'
+import type { FieldSize } from './Input.vue'
 
 export interface SelectOption {
   label: string
@@ -10,7 +10,7 @@ export interface SelectOption {
 </script>
 
 <script setup lang="ts">
-import { computed, useId } from '#imports'
+defineOptions({ inheritAttrs: false })
 
 interface Props {
   modelValue?: string | number | null
@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<Props>(), {
   hint: undefined,
   error: undefined,
   disabled: false,
-  required: false
+  required: false,
 })
 
 const emit = defineEmits<{
@@ -46,9 +46,9 @@ const selectId = computed(() => props.id ?? generatedId)
 const helperId = computed(() => `${selectId.value}-helper`)
 
 const sizeClasses: Record<FieldSize, string> = {
-  sm: 'h-8 pl-3 pr-8 text-xs rounded',
-  md: 'h-10 pl-3 pr-9 text-sm rounded-md',
-  lg: 'h-12 pl-3.5 pr-10 text-base rounded-lg'
+  sm: 'h-9 pl-3 pr-8 text-sm rounded sm:h-8 sm:text-xs',
+  md: 'h-11 pl-3 pr-9 text-base rounded-lg sm:h-10 sm:text-sm sm:rounded-md',
+  lg: 'h-12 pl-3.5 pr-10 text-base rounded-lg',
 }
 
 const selectClasses = computed(() => [
@@ -61,7 +61,7 @@ const selectClasses = computed(() => [
     : 'text-content',
   props.error
     ? 'border-alert focus:border-alert focus:ring-alert/25'
-    : 'border-line focus:border-neutral focus:ring-neutral/20'
+    : 'border-line focus:border-neutral focus:ring-neutral/20',
 ])
 
 function handleChange(event: Event) {
@@ -91,6 +91,7 @@ function handleChange(event: Event) {
     <div class="relative flex items-center">
       <select
         :id="selectId"
+        v-bind="$attrs"
         :value="modelValue ?? ''"
         :disabled="disabled"
         :required="required"

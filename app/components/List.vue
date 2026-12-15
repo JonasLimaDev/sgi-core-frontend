@@ -1,4 +1,4 @@
-<!-- components/BaseList.vue -->
+<!-- app/components/List.vue -->
 <script setup lang="ts">
 interface Props {
   items: Record<string, any>[]
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
   bordered: true,
   hoverable: false,
   loading: false,
-  emptyText: 'Nenhum item encontrado.'
+  emptyText: 'Nenhum item encontrado.',
 })
 
 function resolveKey(item: Record<string, any>, index: number): string | number {
@@ -29,12 +29,12 @@ function resolveKey(item: Record<string, any>, index: number): string | number {
   <div
     :class="[
       'overflow-hidden rounded-xl bg-surface text-content shadow-sm transition-colors',
-      bordered ? 'border border-line' : ''
+      bordered ? 'border border-line' : '',
     ]"
   >
     <!-- Estado de carregamento -->
     <div v-if="loading" class="divide-y divide-line">
-      <div v-for="n in 3" :key="n" class="flex items-center justify-between gap-4 px-4 py-3.5">
+      <div v-for="n in 3" :key="n" class="flex items-center justify-between gap-4 px-3 py-3 sm:px-4 sm:py-3.5">
         <div class="w-full space-y-2">
           <div class="h-3.5 w-1/3 animate-pulse rounded bg-line" />
           <div class="h-3 w-2/3 animate-pulse rounded bg-surface-muted" />
@@ -45,7 +45,7 @@ function resolveKey(item: Record<string, any>, index: number): string | number {
     <!-- Estado vazio -->
     <div
       v-else-if="!items.length"
-      class="typo-muted px-4 py-8 text-center"
+      class="typo-muted px-4 py-6 text-center sm:py-8"
     >
       <slot name="empty">
         {{ emptyText }}
@@ -56,16 +56,16 @@ function resolveKey(item: Record<string, any>, index: number): string | number {
     <ul
       v-else
       :class="[
-        divided ? 'divide-y divide-line' : 'space-y-1 p-1'
+        divided ? 'divide-y divide-line' : 'space-y-1 p-1',
       ]"
     >
       <li
         v-for="(item, index) in items"
         :key="resolveKey(item, index)"
         :class="[
-          'typo-body px-4 py-3 transition-colors',
+          'typo-body min-w-0 px-3 py-2.5 transition-colors sm:px-4 sm:py-3',
           hoverable ? 'hover:bg-surface-muted/60' : '',
-          !divided ? 'rounded-lg' : ''
+          !divided ? 'rounded-lg' : '',
         ]"
       >
         <slot name="item" :item="item" :index="index" />

@@ -1,10 +1,10 @@
-<!-- components/BaseInput.vue -->
+<!-- app/components/Input.vue -->
 <script lang="ts">
 export type FieldSize = 'sm' | 'md' | 'lg'
 </script>
 
 <script setup lang="ts">
-import { computed, useId, useSlots } from '#imports'
+defineOptions({ inheritAttrs: false })
 
 interface Props {
   modelValue?: string | number | null
@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   error: undefined,
   disabled: false,
   readonly: false,
-  required: false
+  required: false,
 })
 
 const emit = defineEmits<{
@@ -46,9 +46,9 @@ const inputId = computed(() => props.id ?? generatedId)
 const helperId = computed(() => `${inputId.value}-helper`)
 
 const sizeClasses: Record<FieldSize, string> = {
-  sm: 'h-8 text-xs rounded',
-  md: 'h-10 text-sm rounded-md',
-  lg: 'h-12 text-base rounded-lg'
+  sm: 'h-9 text-sm rounded sm:h-8 sm:text-xs',
+  md: 'h-11 text-base rounded-lg sm:h-10 sm:text-sm sm:rounded-md',
+  lg: 'h-12 text-base rounded-lg',
 }
 
 const inputClasses = computed(() => [
@@ -61,7 +61,7 @@ const inputClasses = computed(() => [
   slots.suffix ? 'pr-9' : 'px-3',
   props.error
     ? 'border-alert focus:border-alert focus:ring-alert/25'
-    : 'border-line focus:border-neutral focus:ring-neutral/20'
+    : 'border-line focus:border-neutral focus:ring-neutral/20',
 ])
 
 function handleInput(event: Event) {
@@ -92,6 +92,7 @@ function handleInput(event: Event) {
 
       <input
         :id="inputId"
+        v-bind="$attrs"
         :type="type"
         :value="modelValue ?? ''"
         :placeholder="placeholder"

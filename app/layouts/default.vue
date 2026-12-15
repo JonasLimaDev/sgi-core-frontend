@@ -15,6 +15,6 @@ const authStore = useCoreAuthStore()
       <slot />
     </main>
 
-    <CoreBaseToastContainer />
+    <CoreToastContainer />
   </div>
 </template>

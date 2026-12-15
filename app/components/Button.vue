@@ -1,3 +1,4 @@
+<!-- app/components/Button.vue -->
 <script lang="ts">
 export type ButtonVariant = 'confirm' | 'warning' | 'alert' | 'cancel' | 'neutral'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -11,6 +12,7 @@ interface Props {
   disabled?: boolean
   loading?: boolean
   block?: boolean
+  mobileBlock?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -19,21 +21,22 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'button',
   disabled: false,
   loading: false,
-  block: false
+  block: false,
+  mobileBlock: false,
 })
 
 const variantClasses: Record<ButtonVariant, string> = {
   confirm: 'btn-confirm',
   warning: 'btn-warning',
   alert: 'btn-alert',
-  cancel: 'btn-cancel',
-  neutral: 'btn-neutral'
+  cancel: 'btn-neutral',
+  neutral: 'btn-neutral',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'btn-sm',
   md: 'btn-md',
-  lg: 'btn-lg'
+  lg: 'btn-lg',
 }
 </script>
 
@@ -42,13 +45,21 @@ const sizeClasses: Record<ButtonSize, string> = {
     :type="type"
     :disabled="disabled || loading"
     :aria-busy="loading"
-    :class="['btn', variantClasses[props.variant], sizeClasses[props.size], { 'w-full': block }]"
+    :class="[
+      'btn touch-manipulation',
+      variantClasses[props.variant],
+      sizeClasses[props.size],
+      {
+        'w-full': block,
+        'w-full sm:w-auto': mobileBlock && !block,
+      },
+    ]"
   >
     <span
       v-if="loading"
-      class="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+      class="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent"
       aria-hidden="true"
     />
-    <span><slot /></span>
+    <span class="truncate"><slot /></span>
   </button>
 </template>
