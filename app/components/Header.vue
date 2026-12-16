@@ -1,4 +1,4 @@
-<!-- app/components/Header.vue -->
+<!-- sgi-core-frontend/app/components/Header.vue -->
 <script setup lang="ts">
 const props = defineProps<{
   user?: UserSchema | null
@@ -63,12 +63,12 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur transition-colors">
-    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6">
-      <!-- Esquerda: Botão mobile + Marca + Navegação desktop -->
-      <div class="flex min-w-0 items-center gap-2 sm:gap-6">
+    <div class="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
+      <!-- Esquerda: Botão mobile/tablet + Marca + Navegação desktop -->
+      <div class="flex min-w-0 items-center gap-3 lg:gap-6">
         <button
           type="button"
-          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-content transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral md:hidden"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-content transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral lg:hidden"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-nav-panel"
           aria-label="Abrir menu de navegação"
@@ -106,13 +106,13 @@ onBeforeUnmount(() => {
           SGI Core
         </NuxtLink>
 
-        <nav class="hidden items-center gap-4 md:flex" aria-label="Navegação principal">
+        <nav class="hidden items-center gap-5 lg:flex" aria-label="Navegação principal">
           <slot name="nav" />
         </nav>
       </div>
 
       <!-- Direita: Seletor de paleta + Claro/Escuro + Conta (desktop) -->
-      <div class="flex shrink-0 items-center gap-2">
+      <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
         <!-- Seletor de Paleta -->
         <div ref="paletteMenuRef" class="relative">
           <button
@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
                 :style="{ backgroundColor: color }"
               />
             </span>
-            <span class="hidden max-w-[140px] truncate md:inline">
+            <span class="hidden max-w-[150px] truncate sm:inline">
               {{ currentPalette!.label }}
             </span>
             <svg
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
                   'flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
                   palette === item.id
                     ? 'bg-surface-muted font-semibold text-content'
-                    : 'text-content-muted hover:bg-surface-muted/60 hover:text-content'
+                    : 'text-content-muted hover:bg-surface-muted/60 hover:text-content',
                 ]"
                 @click="selectPalette(item.id)"
               >
@@ -250,10 +250,10 @@ onBeforeUnmount(() => {
           </span>
         </button>
 
-        <!-- Ações de usuário (Desktop) -->
-        <div class="hidden items-center gap-2 md:flex md:pl-2 md:border-l md:border-line">
+        <!-- Ações de usuário (Desktop lg+) -->
+        <div class="hidden items-center gap-2.5 lg:flex lg:border-l lg:border-line lg:pl-3">
           <template v-if="user">
-            <span class="typo-label max-w-[160px] truncate">{{ displayName }}</span>
+            <span class="typo-label max-w-[180px] truncate">{{ displayName }}</span>
             <button type="button" class="btn btn-sm btn-neutral" @click="$emit('logout')">
               Sair
             </button>
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Painel de navegação e conta (Mobile-first) -->
+    <!-- Painel de navegação e conta (Mobile e Tablet < lg) -->
     <Transition
       enter-active-class="transition duration-150 ease-out"
       enter-from-class="-translate-y-1 opacity-0"
@@ -282,38 +282,40 @@ onBeforeUnmount(() => {
       <div
         v-if="isMobileMenuOpen"
         id="mobile-nav-panel"
-        class="border-t border-line bg-surface px-3 py-3 md:hidden"
+        class="border-t border-line bg-surface px-4 py-3 sm:px-6 lg:hidden"
       >
-        <nav class="flex flex-col gap-2" aria-label="Navegação mobile">
-          <slot name="nav" />
-        </nav>
+        <div class="mx-auto max-w-7xl">
+          <nav class="flex flex-col gap-2" aria-label="Navegação mobile e tablet">
+            <slot name="nav" />
+          </nav>
 
-        <div class="mt-3 border-t border-line pt-3">
-          <template v-if="user">
-            <div class="flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="typo-label truncate">{{ displayName }}</p>
-                <p class="typo-caption truncate">{{ user.email }}</p>
+          <div class="mt-3 border-t border-line pt-3">
+            <template v-if="user">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="typo-label truncate">{{ displayName }}</p>
+                  <p class="typo-caption truncate">{{ user.email }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-neutral shrink-0"
+                  @click="$emit('logout')"
+                >
+                  Sair
+                </button>
               </div>
-              <button
-                type="button"
-                class="btn btn-sm btn-neutral shrink-0"
-                @click="$emit('logout')"
-              >
-                Sair
-              </button>
-            </div>
-          </template>
-          <template v-else>
-            <div class="grid grid-cols-2 gap-2">
-              <NuxtLink :to="config.public.loginPath" class="btn btn-sm btn-neutral w-full">
-                Entrar
-              </NuxtLink>
-              <NuxtLink :to="config.public.registerPath" class="btn btn-sm btn-confirm w-full">
-                Criar conta
-              </NuxtLink>
-            </div>
-          </template>
+            </template>
+            <template v-else>
+              <div class="grid grid-cols-2 gap-2 sm:max-w-xs">
+                <NuxtLink :to="config.public.loginPath" class="btn btn-sm btn-neutral w-full">
+                  Entrar
+                </NuxtLink>
+                <NuxtLink :to="config.public.registerPath" class="btn btn-sm btn-confirm w-full">
+                  Criar conta
+                </NuxtLink>
+              </div>
+            </template>
+          </div>
         </div>
       </div>
     </Transition>
