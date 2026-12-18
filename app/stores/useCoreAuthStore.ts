@@ -61,7 +61,7 @@ export const useCoreAuthStore = defineStore('core-auth', () => {
     })
   }
 
-  async function fetchUser() {
+ async function fetchUser() {
     const config = useRuntimeConfig()
 
     if (!token.value) {
@@ -77,12 +77,14 @@ export const useCoreAuthStore = defineStore('core-auth', () => {
           Authorization: `Bearer ${token.value}`,
         },
         retry: 0,
-        timeout: 3000,
+        timeout: 5000,
       })
-    } catch {
-      // Token expirado ou inválido — limpa sessão para evitar loop de 401
-      token.value = null
-      user.value = null
+    } catch (err: any) {
+      const status = err?.status ?? err?.response?.status
+      if (status === 401 || status === 403) {
+        token.value = null
+        user.value = null
+      }
     } finally {
       isInitialized.value = true
     }

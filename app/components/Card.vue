@@ -46,9 +46,9 @@ const paddingClasses: Record<CardPadding, string> = {
 </script>
 
 <template>
-  <section
+ <section
     :class="[
-      'overflow-hidden rounded-xl border border-line bg-surface text-content shadow-sm transition-colors',
+      'flex flex-col overflow-hidden rounded-xl border border-line bg-surface text-content shadow-sm transition-colors',
       sizeClasses[size],
       centered ? 'mx-auto' : '',
       hoverable ? 'hover:border-content-muted/40' : '',
@@ -74,7 +74,7 @@ const paddingClasses: Record<CardPadding, string> = {
       </div>
     </header>
 
-    <div :class="paddingClasses[padding]">
+   <div :class="['flex flex-1 flex-col', paddingClasses[padding]]">
       <slot />
     </div>
 

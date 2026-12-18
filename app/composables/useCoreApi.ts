@@ -27,11 +27,13 @@ export function useCoreApi<T = unknown>(
     },
     async onResponseError({ response }) {
       if (response.status === 401 && import.meta.client) {
-        authStore.clearSession()
-        await navigateTo(config.public.loginPath)
+        await authStore.fetchUser()
+        if (!authStore.isAuthenticated) {
+          authStore.clearSession()
+          await navigateTo(config.public.loginPath)
+        }
       }
-    },
-  })
+    },})
 
   return useFetch<T>(url, {
     $fetch: customFetch,

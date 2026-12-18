@@ -1,7 +1,8 @@
 <!-- app/components/List.vue -->
-<script setup lang="ts">
+<!-- sgi-core-frontend/app/components/List.vue -->
+<script setup lang="ts" generic="T extends Record<string, any> = Record<string, any>">
 interface Props {
-  items: Record<string, any>[]
+  items: T[]
   keyField?: string
   divided?: boolean
   bordered?: boolean
@@ -19,7 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   emptyText: 'Nenhum item encontrado.',
 })
 
-function resolveKey(item: Record<string, any>, index: number): string | number {
+function resolveKey(item: T, index: number): string | number {
   const key = item?.[props.keyField]
   return typeof key === 'string' || typeof key === 'number' ? key : index
 }

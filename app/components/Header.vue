@@ -1,5 +1,12 @@
 <!-- sgi-core-frontend/app/components/Header.vue -->
 <script setup lang="ts">
+import type { CoreNavItem } from '../../shared/types/nav'
+
+interface SgiAppConfig {
+  appName?: string
+  navItems?: Record<string, CoreNavItem | false | undefined>
+}
+
 const props = defineProps<{
   user?: UserSchema | null
 }>()
@@ -9,6 +16,7 @@ defineEmits<{
 }>()
 
 const config = useRuntimeConfig()
+const appConfig = useAppConfig()
 const route = useRoute()
 const { palettes, palette, currentPalette, isDark, toggleTheme, setPalette } = useTheme()
 
@@ -16,11 +24,48 @@ const paletteMenuRef = ref<HTMLElement | null>(null)
 const isPaletteMenuOpen = ref(false)
 const isMobileMenuOpen = ref(false)
 
+const sgiConfig = computed<SgiAppConfig>(
+  () => (appConfig as { sgi?: SgiAppConfig }).sgi ?? {},
+)
+
+const brandName = computed(() => sgiConfig.value.appName || 'SGI')
+
 const displayName = computed(() => {
   if (!props.user) return ''
   const fullName = [props.user.first_name, props.user.last_name].filter(Boolean).join(' ').trim()
   return fullName || props.user.email
 })
+
+function hasRequiredPermission(permission: string): boolean {
+  if (!props.user) return false
+  return props.user.permissions.some((item) => {
+    if (typeof item === 'string') return item === permission
+    if (!item || typeof item !== 'object') return false
+    const fullCode = item.app_label && item.codename ? `${item.app_label}.${item.codename}` : ''
+    return item.codename === permission || fullCode === permission
+  })
+}
+
+const navLinks = computed<CoreNavItem[]>(() => {
+  const itemsMap = sgiConfig.value.navItems ?? {}
+  return Object.values(itemsMap)
+    .filter((item): item is CoreNavItem => Boolean(item && typeof item === 'object' && item.label && item.to))
+    .filter((item) => {
+      if (item.requiresAuth && !props.user) return false
+      if (item.requiredGroup && !props.user?.groups.some(g => g.name === item.requiredGroup)) return false
+      if (item.requiredPermission && !hasRequiredPermission(item.requiredPermission)) return false
+      return true
+    })
+    .sort((a, b) => (a.order ?? 100) - (b.order ?? 100))
+})
+
+function isLinkActive(item: CoreNavItem): boolean {
+  if (item.external) return false
+  if (item.exact || item.to === '/') {
+    return route.path === item.to
+  }
+  return route.path === item.to || route.path.startsWith(`${item.to}/`)
+}
 
 function selectPalette(id: ThemePalette) {
   setPalette(id)
@@ -103,11 +148,36 @@ onBeforeUnmount(() => {
         </button>
 
         <NuxtLink to="/" class="typo-section-title truncate">
-          SGI Core
+          {{ brandName }}
         </NuxtLink>
 
-        <nav class="hidden items-center gap-5 lg:flex" aria-label="Navegação principal">
-          <slot name="nav" />
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
+          <slot v-if="$slots.nav" name="nav" />
+          <template v-else>
+            <template v-for="item in navLinks" :key="`${item.to}-${item.label}`">
+              <a
+                v-if="item.external"
+                :href="item.to"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-muted hover:text-content"
+              >
+                {{ item.label }}
+              </a>
+              <NuxtLink
+                v-else
+                :to="item.to"
+                :class="[
+                  'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+                  isLinkActive(item)
+                    ? 'bg-surface-muted font-semibold text-content'
+                    : 'text-content-muted hover:bg-surface-muted/70 hover:text-content',
+                ]"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </template>
+          </template>
         </nav>
       </div>
 
@@ -285,8 +355,33 @@ onBeforeUnmount(() => {
         class="border-t border-line bg-surface px-4 py-3 sm:px-6 lg:hidden"
       >
         <div class="mx-auto max-w-7xl">
-          <nav class="flex flex-col gap-2" aria-label="Navegação mobile e tablet">
-            <slot name="nav" />
+          <nav class="flex flex-col gap-1" aria-label="Navegação mobile e tablet">
+            <slot v-if="$slots.nav" name="nav" />
+            <template v-else>
+              <template v-for="item in navLinks" :key="`mobile-${item.to}-${item.label}`">
+                <a
+                  v-if="item.external"
+                  :href="item.to"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg px-3 py-2 text-sm font-medium text-content-muted transition-colors hover:bg-surface-muted hover:text-content"
+                >
+                  {{ item.label }}
+                </a>
+                <NuxtLink
+                  v-else
+                  :to="item.to"
+                  :class="[
+                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    isLinkActive(item)
+                      ? 'bg-surface-muted font-semibold text-content'
+                      : 'text-content-muted hover:bg-surface-muted/70 hover:text-content',
+                  ]"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+              </template>
+            </template>
           </nav>
 
           <div class="mt-3 border-t border-line pt-3">
