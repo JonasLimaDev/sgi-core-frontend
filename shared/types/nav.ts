@@ -1,6 +1,7 @@
-// sgi-core-frontend/shared/types/nav.ts
 export interface CoreNavItem {
   label: string
+  shortLabel?: string
+  description?: string
   to: string
   order?: number
   exact?: boolean
@@ -8,4 +9,5 @@ export interface CoreNavItem {
   requiresAuth?: boolean
   requiredGroup?: string
   requiredPermission?: string
+  children?: CoreNavItem[]
 }
