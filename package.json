@@ -1,6 +1,6 @@
 {
   "name": "@JonasLimaDev/sgi-core-frontend",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "type": "module",
   "private": false,
   "main": "./nuxt.config.ts",
